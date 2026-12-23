@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a292c">
+  <meta name="description" content="Swap five targets in an interactive toy model. Explore a question about order in Transformer fine-tuning with LoRA.">
+  <title>ShuffleScope · Learning dynamics · Chen Gadi</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="lab.js"></script>
+</head>
+<body>
+<a href="#lab" class="skip">Skip to experiment</a>
+<header><nav class="wrap" aria-label="Project">
+  <a class="home" href="https://chengadi.science/">← &nbsp;Chen Gadi</a>
+  <div><a href="#lab">Lab</a><a href="#lora">LoRA</a><a href="#film">Film</a></div>
+</nav></header>
+<main>
+<section id="lab" class="wrap lab" aria-labelledby="project">
+  <div class="intro">
+    <p class="kicker"><span class="lamp"></span>Learning dynamics <span>/</span> Preview</p>
+    <h1 id="project">Shuffle<span>Scope</span></h1>
+    <h2>Same targets. <br>Different endings.</h2>
+    <p>Start at the center. Move partway toward each letter in turn. How far can you move the finish just by changing the order?</p>
+    <p class="tag">Synthetic illustration · No training data</p>
+  </div>
+  <figure aria-label="Interactive model of order effects">
+    <div class="toolbar"><span>Five moves</span>
+      <button id="replay" type="button">↻ Replay</button>
+    </div>
+    <svg viewBox="0 0 500 365" role="img" aria-labelledby="chartTitle chartText">
+      <title id="chartTitle">Two routes from the same starting point</title>
+      <desc id="chartText">A dashed peach route follows the original order. A solid mint route follows your order.</desc>
+      <defs>
+        <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse">
+          <circle cx="9.5" cy="9.5" r="1" fill="#518083" opacity=".42"/>
+        </pattern>
+        <radialGradient id="glow">
+          <stop stop-color="#357b72" stop-opacity=".29"/>
+          <stop offset="1" stop-color="#357b72" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="500" height="365" fill="url(#glow)"/>
+      <rect x="6" y="8" width="488" height="348" fill="url(#dots)"/>
+      <g fill="none" stroke="#35605f" stroke-width="1">
+        <circle cx="250" cy="184" r="52"/><circle cx="250" cy="184" r="104"/>
+        <circle cx="250" cy="184" r="156"/>
+      </g>
+      <g id="routes"></g>
+      <g id="targets"></g>
+    </svg>
+    <figcaption>
+      <div><span class="key ref"></span>Original <b>ABCDE</b></div>
+      <div><span class="key"></span>Yours <b id="current"></b></div>
+    </figcaption>
+    <div class="distance">
+      <span id="gap"></span>
+      <span class="meter"><i id="fill"></i></span>
+    </div>
+  </figure>
+  <div class="controls">
+    <noscript>Enable JavaScript to move the targets or <a href="#film">watch the film</a>.</noscript>
+    <div class="heading"><span id="prompt">Pick two letters to swap</span><button id="reset" type="button">Reset</button></div>
+    <div id="order" role="group" aria-label="Your target order"></div>
+    <div class="options">
+      <label for="pull">Move <output id="amount" for="pull">45%</output> closer</label>
+      <input type="range" min="5" max="75" value="45" step="5" id="pull">
+      <button type="button" id="shuffle">Shuffle</button>
+    </div>
+    <p class="sr" id="status" role="status"></p>
+  </div>
+</section>
+
+<section id="lora" class="light">
+  <div class="wrap editorial">
+    <p class="kicker">The question <span>/</span> LoRA</p>
+    <div>
+      <h2>Does the order matter when a Transformer learns?</h2>
+      <p>Picture two copies of a pretrained Transformer. Both see the same batches of examples. Only the order changes.</p>
+      <p>With low-rank adaptation (LoRA), the original weights stay fixed while a small set of extra parameters learns. Each batch meets an adapter already shaped by the batches before it.</p>
+      <p>How much of a difference between the two copies could come from the shuffle alone?</p>
+      <aside>The moving point illustrates this question. It does not simulate a Transformer or show experimental results.</aside>
+    </div>
+  </div>
+</section>
+<section id="film" class="wrap editorial">
+  <p class="kicker">Short film <span>/</span> Silent</p>
+  <div>
+    <h2>Watch the paths diverge.</h2>
+    <video poster="poster.jpg" aria-label="Silent conceptual illustration of training order" controls preload="metadata" playsinline>
+      <source src="film.mp4" type="video/mp4">
+      <track kind="captions" label="English" srclang="en" src="film.vtt">
+      <a href="film.mp4">Open the short film</a>
+    </video>
+    <p class="caption">A visual analogy for the effect of order. <a href="#lab">Try it yourself ↑</a></p>
+  </div>
+</section>
+</main>
+<footer class="wrap"><a href="https://chengadi.science/">← Chen Gadi</a><span>ShuffleScope · Preview</span></footer>
+</body>
+</html>
