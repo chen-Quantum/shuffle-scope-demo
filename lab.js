@@ -8,6 +8,15 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const initial = [...'ACEDB'];
   let order = initial.slice(), selected = null, animation;
+  let savedOrder = null;
+
+  function permutations(letters) {
+    if (!letters.length) return [[]];
+    return letters.flatMap(letter =>
+      permutations(letters.filter(other => other !== letter)).map(rest => [letter, ...rest])
+    );
+  }
+  const orders = permutations(base);
 
   function svg(parent, tag, attrs) {
     const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -28,6 +37,7 @@
         labels();
         byId('status').textContent=order[i]+' selected. Pick a second target.';
       } else {
+        if (i !== selected) savedOrder = null;
         [order[i],order[selected]]=[order[selected],order[i]];
         draw(true);
       }
@@ -55,6 +65,26 @@
     return points;
   }
 
+  function challenge(fixed,pull) {
+    const scores=orders.map(letters=>{
+      const end=route(letters,pull).at(-1);
+      return {letters, gap:Math.hypot(...fixed.at(-1).map((v,i)=>v-end[i]))};
+    }).sort((a,b)=>b.gap-a.gap);
+    const best=scores[0];
+    if(savedOrder) order=best.letters.slice();
+    const key=order.join('');
+    const index=scores.findIndex(score=>score.letters.join('')===key);
+    byId('challenge').hidden=false;
+    byId('rank').textContent='Rank '+(index+1)+' of '+scores.length;
+    byId('goal').textContent=savedOrder?'Your order: '+savedOrder.join(''):
+      index===0?'You found the largest gap!':(best.gap-scores[index].gap).toFixed(2)+' units from first';
+    byId('best').textContent=savedOrder?'Back to mine':'Show best';
+    byId('best').hidden=!savedOrder && index===0;
+    byId('owner').textContent=savedOrder?'Best':'Yours';
+    byId('fill').style.width=(100*scores[index].gap/best.gap)+'%';
+    return scores[index].gap;
+  }
+
   function paint(points,progress,color,dashed) {
     const group=byId('routes');
     const step=Math.min(4,Math.floor(progress));
@@ -76,15 +106,15 @@
   function draw(animate) {
     cancelAnimationFrame(animation);
     selected=null;
-    labels();
     const pull=Number(byId('pull').value)/100;
     byId('amount').value=byId('pull').value+'%';
-    const fixed=route(base,pull), custom=route(order,pull);
-    const distance=Math.hypot(...fixed[5].map((v,i)=>v-custom[5][i]));
+    const fixed=route(base,pull);
+    const distance=challenge(fixed,pull);
+    labels();
+    const custom=route(order,pull);
     const units=distance>0 && distance<.1?'<0.1':distance.toFixed(1);
     byId('gap').textContent='Finish gap · '+units+' toy units';
-    byId('fill').style.width=Math.min(100,100*distance/354)+'%';
-    byId('status').textContent='Your order is '+order.join(', ')+'. '+byId('gap').textContent;
+    byId('status').textContent=(savedOrder?'Best order is ':'Your order is ')+order.join(', ')+'. '+byId('gap').textContent;
     const begin=performance.now();
     function frame(t){
       const progress=animate&&!reduced.matches?Math.min(5,Math.max(0,(t-begin)/270)):5;
@@ -98,7 +128,17 @@
   }
 
   byId('pull').addEventListener('input',()=>draw(false));
+  byId('best').onclick=()=>{
+    if(savedOrder) {
+      order=savedOrder;
+      savedOrder=null;
+    } else {
+      savedOrder=order.slice();
+    }
+    draw(true);
+  };
   byId('shuffle').onclick=()=>{
+    savedOrder=null;
     const previous=order.join('');
     do {
       for(let i=order.length-1;i>0;i--){
@@ -109,6 +149,7 @@
     draw(true);
   };
   byId('reset').onclick=()=>{
+    savedOrder=null;
     order=initial.slice();
     byId('pull').value=45;
     draw(true);

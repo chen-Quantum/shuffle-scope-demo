@@ -56,6 +56,11 @@ figcaption div:first-child b{color:var(--peach)}
 #order button:hover{border-color:var(--mint)}
 #order button[aria-pressed=true]{background:var(--peach);color:var(--ink);border-color:var(--peach)}
 .options{font-size:14px}
+.challenge:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--hair);margin-top:18px;padding-top:16px}
+.challenge strong{display:block;font:600 15px/1.5 var(--mono);color:var(--mint)}
+.challenge span{display:block;font-size:13px;color:var(--dim)}
+.challenge button{flex:none;color:var(--mint);padding:10px 12px}
+.challenge button:hover{background:var(--mint);color:var(--ink)}
 input{flex:1;min-width:30px;height:32px;margin:0;accent-color:var(--mint)}
 #amount{display:inline-block;min-width:1.8rem;font-family:var(--mono)}
 #shuffle{background:var(--mint);color:var(--ink);border-color:var(--mint)}

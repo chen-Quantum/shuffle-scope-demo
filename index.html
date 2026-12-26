@@ -51,7 +51,7 @@
     </svg>
     <figcaption>
       <div><span class="key ref"></span>Original <b>ABCDE</b></div>
-      <div><span class="key"></span>Yours <b id="current"></b></div>
+      <div><span class="key"></span><span id="owner">Yours</span> <b id="current"></b></div>
     </figcaption>
     <div class="distance">
       <span id="gap"></span>
@@ -66,6 +66,13 @@
       <label for="pull">Move <output id="amount" for="pull">45%</output> closer</label>
       <input type="range" min="5" max="75" value="45" step="5" id="pull">
       <button type="button" id="shuffle">Shuffle</button>
+    </div>
+    <div class="challenge" hidden id="challenge">
+      <div>
+        <strong id="rank" aria-live="polite" aria-atomic="true"></strong>
+        <span id="goal"></span>
+      </div>
+      <button type="button" id="best">Show best</button>
     </div>
     <p class="sr" id="status" role="status"></p>
   </div>
